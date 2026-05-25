@@ -4,14 +4,27 @@ from convashun.cli import app
 from pypdf import PdfWriter
 from pathlib import Path
 
-runner = CliRunner()
 
 @pytest.fixture
 def sample_pdf(tmp_path) -> Path:
-    """Generates a real, tiny pure-Python valid PDF file for extraction testing."""
+    """Generates a valid pure-Python PDF containing actual extractable text for testing."""
     file_path = tmp_path / "test_doc.pdf"
     writer = PdfWriter()
-    writer.add_blank_page(width=72, height=72)
+    
+    # Create a page and inject real text content so the extraction engines don't process a blank layer
+    page = writer.add_blank_page(width=200, height=200)
+    
+    # Adding a simple, valid text annotation object stream
+    writer.add_annotation(
+        page_number=0,
+        annotation={
+            "/Type": "/Annot",
+            "/Subtype": "/Text",
+            "/Contents": "Aurora Robotics Test Payload Logs Data",
+            "/Rect": [10, 10, 50, 50],
+        }
+    )
+    
     with open(file_path, "wb") as f:
         writer.write(f)
     return file_path

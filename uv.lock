@@ -8,15 +8,6 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "aspose-tex-net"
-version = "26.4.0"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/5f/c9c90909b525246a43584e7c898aa093b31d5383dd188cfdd149cf0c87ec/aspose_tex_net-26.4.0-py3-none-win32.whl", hash = "sha256:5b9c2327d56e2b58aae8ea8b24983bf55bb5192f9efec054f6b4a144bd7592d2", size = 48598513, upload-time = "2026-04-29T11:59:17.901Z" },
-    { url = "https://files.pythonhosted.org/packages/76/3e/c309fc0f8f87a31299d835cdd944bcd8ddd261f983267cedce8a48450280/aspose_tex_net-26.4.0-py3-none-win_amd64.whl", hash = "sha256:81f0afcfe820883bb377e091a698d069e265c9409a06e2ec2343369bb9b7a94a", size = 53647655, upload-time = "2026-04-29T11:59:22.56Z" },
-]
-
-[[package]]
 name = "cfgv"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -76,7 +67,6 @@ name = "convashun"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "aspose-tex-net" },
     { name = "click" },
     { name = "openpyxl" },
     { name = "pandas" },
@@ -97,7 +87,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aspose-tex-net", specifier = ">=26.4.0" },
     { name = "click", specifier = ">=8.1.7,<8.2.0" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandas", specifier = ">=3.0.3" },
