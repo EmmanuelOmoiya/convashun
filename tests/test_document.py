@@ -4,6 +4,7 @@ from convashun.cli import app
 from pypdf import PdfWriter
 from pathlib import Path
 
+runner = CliRunner()
 
 @pytest.fixture
 def sample_pdf(tmp_path) -> Path:
