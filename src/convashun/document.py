@@ -496,10 +496,16 @@ def to_docx(
         doc = Document()
         doc.add_heading(input_path.stem, level=0)
         
+        has_content = False
         for page in reader.pages:
             text = page.extract_text()
-            if text.strip():
+            if text and text.strip():
                 doc.add_paragraph(text)
+                has_content = True
+            else:
+                # Safe fallback option: ensures python-docx always has a structural 
+                # paragraph element layer to bind to when saving the file data
+                doc.add_paragraph("[Empty Page or Unextractable Layout Text Element]")
                 
         doc.save(output_path)
         console.print(f"[bold green]Success![/bold green] Document compiled cleanly to {output_path}")

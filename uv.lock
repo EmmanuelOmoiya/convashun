@@ -83,6 +83,7 @@ dependencies = [
 dev = [
     { name = "pre-commit" },
     { name = "pytest" },
+    { name = "reportlab" },
 ]
 
 [package.metadata]
@@ -103,6 +104,7 @@ requires-dist = [
 dev = [
     { name = "pre-commit", specifier = ">=4.6.0" },
     { name = "pytest", specifier = ">=9.0.3" },
+    { name = "reportlab", specifier = ">=4.5.1" },
 ]
 
 [[package]]
