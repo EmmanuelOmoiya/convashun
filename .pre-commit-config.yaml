@@ -1,0 +1,17 @@
+repos:
+  # 1. Standard out-of-the-box file sanity checkers
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace      # Trims unnecessary trailing spaces
+      - id: end-of-file-fixer        # Ensures files end with a clean newline
+      - id: check-yaml               # Validates your GitHub Actions workflow syntax
+      - id: check-added-large-files  # Prevents accidentally committing giant data files
+
+  # 2. Ruff: The lightning-fast Python formatter and linter
+  - repo: https://github.com/astral-sh/ruff
+    rev: v0.4.4
+    hooks:
+      - id: ruff                     # Runs linting checks (catches unused imports, variables, bugs)
+        args: [ --fix ]              # Automatically auto-fixes safe lint issues
+      - id: ruff-format              # Auto-formats your code rules to match PEP 8 style standards
