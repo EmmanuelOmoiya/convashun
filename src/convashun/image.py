@@ -45,7 +45,7 @@ def to_png(
 
 @app.command("to-webp")
 def to_png(
-    input_path: Path = typer.Argument(
+    input_path: List[Path] = typer.Argument(
         ..., 
         exists=True, 
         file_okay=True, 
